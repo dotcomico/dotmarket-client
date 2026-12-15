@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import axios from 'axios';
 import type { ChatMessage } from '../types/chat.types';
 import { chatApi } from '../api/chatApi';
 
@@ -37,8 +38,12 @@ export const useChat = () => {
     try {
       const { data } = await chatApi.sendMessage(text, history, conversationId);
       setMessages((prev) => [...prev, createMessage('bot', data.reply)]);
-    } catch {
-      setMessages((prev) => [...prev, createMessage('bot', ERROR_REPLY_TEXT)]);
+    } catch (err) {
+      const rateLimitText =
+        axios.isAxiosError(err) && err.response?.status === 429 && typeof err.response.data?.error === 'string'
+          ? err.response.data.error
+          : null;
+      setMessages((prev) => [...prev, createMessage('bot', rateLimitText ?? ERROR_REPLY_TEXT)]);
     } finally {
       setIsBotTyping(false);
     }

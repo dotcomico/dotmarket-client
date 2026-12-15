@@ -3,6 +3,7 @@ import type { CartItem } from '../../types/cart.types';
 import { buildPath } from '../../../../routes/paths';
 import './CartItemCard.css';
 import { QuantitySelector } from '../../../../components/ui/QuantitySelector/QuantitySelector';
+import { assetUrl } from '../../../../utils/assetUrl';
 
 interface CartItemCardProps {
   item: CartItem;
@@ -26,7 +27,7 @@ export const CartItemCard = ({
       >
         {product.image ? (
           <img
-            src={product.image}
+            src={assetUrl(product.image)}
             alt={product.name}
             className="cart-item-card__image"
           />

@@ -4,6 +4,7 @@ import type { Product } from '../../types/product.types';
 import { useCart } from '../../../cart/hooks/useCart';
 import './ProductCard.css';
 import { QuantitySelector } from '../../../../components/ui/QuantitySelector/QuantitySelector';
+import { assetUrl } from '../../../../utils/assetUrl';
 
 interface ProductCardProps {
   product: Product;
@@ -21,7 +22,7 @@ export const ProductCard = ({ product, variant = 'default' }: ProductCardProps) 
       <Link to={buildPath.productDetail(product.id)} className="product-card__link">
         <div className="product-card__image">
           {product.image ? (
-            <img src={product.image} alt={product.name} />
+            <img src={assetUrl(product.image)} alt={product.name} />
           ) : (
             <div className="product-card__placeholder">📦</div>
           )}

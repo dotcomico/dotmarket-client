@@ -1,3 +1,5 @@
+import { assetUrl } from '../../../../utils/assetUrl';
+
 interface ProductImageUploadProps {
   label: string;
   /** Existing URL or object URL; `null` shows the dropzone instead. */
@@ -52,7 +54,7 @@ export const ProductImageUpload = ({
       <div className="product-form__image-upload">
         {preview ? (
           <div className={`product-form__image-preview${previewClassName ? ` ${previewClassName}` : ''}`}>
-            <img src={preview} alt={previewAlt} />
+            <img src={assetUrl(preview)} alt={previewAlt} />
             <button
               type="button"
               className="product-form__image-remove"

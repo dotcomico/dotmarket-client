@@ -6,7 +6,7 @@ import axios from 'axios';
 // Matches nginx's proxy_read_timeout for /ai (see frontend/nginx.conf) so the
 // browser doesn't give up before a slow CPU-inference response finishes.
 const aiClient = axios.create({
-  baseURL: '/ai',
+  baseURL: (import.meta.env.VITE_AI_URL ?? '').replace(/\/+$/, '') || '/ai',
   timeout: 180000
 });
 

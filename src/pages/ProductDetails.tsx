@@ -6,6 +6,7 @@ import { getProductStockStatus } from '../features/products/utils/productStockSt
 import { QuantitySelector } from '../components/ui/QuantitySelector/QuantitySelector';
 import { PATHS } from '../routes/paths';
 import './ProductDetails.css';
+import { assetUrl } from '../utils/assetUrl';
 
 const ProductDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -72,7 +73,7 @@ const ProductDetails = () => {
           <div className="product-details__image-container">
             {currentImage ? (
               <img
-                src={currentImage}
+                src={assetUrl(currentImage)}
                 alt={activeView === '360' ? `${product.name} 360° view` : product.name}
                 className={`product-details__image ${activeView === '360' ? 'image--360' : ''}`}
               />

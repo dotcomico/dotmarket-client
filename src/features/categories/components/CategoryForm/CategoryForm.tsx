@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import type { Category } from '../../types/category.types';
 import './CategoryForm.css';
+import { assetUrl } from '../../../../utils/assetUrl';
 
 interface CategoryFormProps {
   category?: Category | null;
@@ -204,7 +205,7 @@ export const CategoryForm = ({
         
         {imagePreview && !removeImage ? (
           <div className="category-form__image-preview">
-            <img src={imagePreview} alt="Category preview" />
+            <img src={assetUrl(imagePreview)} alt="Category preview" />
             <button
               type="button"
               className="category-form__image-remove"
