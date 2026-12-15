@@ -16,7 +16,7 @@ import { StatTile, StatTileGrid } from '../../../components/ui/StatTile/StatTile
 
 const OrderManagement = () => {
   // Hook (wraps useOrderStore)
-  const { orders, isLoading, error, fetchOrders, updateOrderStatus, filterOrders, getOrderStats } = useOrders();
+  const { orders, isLoading, error, ordersLoaded, fetchOrders, updateOrderStatus, filterOrders, getOrderStats } = useOrders();
 
   // Local State
   const [searchQuery, setSearchQuery] = useState('');
@@ -35,6 +35,18 @@ const OrderManagement = () => {
 
   // Derived Data: Statistics
   const stats = useMemo(() => getOrderStats(), [getOrderStats]);
+
+  /*
+   * Which of loading / empty / table to show.
+   * A failed fetch leaves `ordersLoaded` false, so `showEmpty` needs no
+   * `!error` guard: that would also hide the empty state after a failed
+   * status update (which sets the same error but keeps the orders loaded).
+   * `showLoading` keeps the guard so a failed fetch doesn't spin forever.
+   * The error banner stays a sibling above this block either way.
+   */
+  const hasRows = filteredOrders.length > 0;
+  const showLoading = !hasRows && (!ordersLoaded || isLoading) && !error;
+  const showEmpty = !hasRows && ordersLoaded && !isLoading;
 
   // Handlers
   const handleStatusChange = useCallback(async (orderId: number, newStatus: OrderStatus) => {
@@ -123,18 +135,18 @@ const OrderManagement = () => {
             </div>
           )}
 
-          {isLoading && orders.length === 0 ? (
+          {showLoading ? (
             <div className="loading-state">
               <div className="spinner" />
               <p>Loading orders...</p>
             </div>
-          ) : filteredOrders.length === 0 ? (
+          ) : showEmpty ? (
             <div className="empty-state">
               <div className="empty-state__icon">📋</div>
               <h3>No orders found</h3>
               <p>{orders.length === 0 ? 'No orders placed yet' : 'Try adjusting your filters'}</p>
             </div>
-          ) : (
+          ) : hasRows ? (
             <div className="table-wrapper">
               <table className="admin-table">
                 <thead>
@@ -193,7 +205,7 @@ const OrderManagement = () => {
                 </tbody>
               </table>
             </div>
-          )}
+          ) : null /* Fetch failed with no rows: the error banner above is the whole story. */}
         </div>
       </main>
 

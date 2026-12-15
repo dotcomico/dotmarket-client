@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useOrderStore } from '../../../store/orderStore';
 import type { Order, OrderStatus } from '../types/order.types';
+import { mapStatusForDisplay, type DisplayStatus } from '../utils/orderUtils';
 
 /**
  * useOrders - admin-facing hook wrapping useOrderStore.
@@ -43,16 +44,20 @@ export const useOrders = () => {
   );
 
   /**
-   * Summary counts for the admin stat tiles, keyed off the status options
-   * already defined in orderUtils rather than duplicating status literals.
+   * Summary counts for the admin stat tiles. Counted by display status via
+   * mapStatusForDisplay, so the tiles and the status badges share one mapping.
    */
   const getOrderStats = useCallback(() => {
-    return {
-      total: orders.length,
-      pending: orders.filter(o => o.status === 'pending').length,
-      processing: orders.filter(o => o.status === 'shipped').length,
-      completed: orders.filter(o => o.status === 'paid').length,
+    const counts: Record<DisplayStatus, number> = {
+      pending: 0,
+      processing: 0,
+      completed: 0,
+      cancelled: 0,
     };
+    for (const order of orders) {
+      counts[mapStatusForDisplay(order.status)] += 1;
+    }
+    return { total: orders.length, ...counts };
   }, [orders]);
 
   return {

@@ -12,7 +12,7 @@ import SearchBar from '../../../components/ui/SearchBar/SearchBar';
 import RefreshButton from '../../../components/admin/RefreshButton/RefreshButton';
 
 const ProductManagement = () => {
-  const { fetchProducts, isLoading, filterProducts, getCategoryOptions, createProduct, updateProduct, deleteProduct } = useProducts();
+  const { fetchProducts, isLoading, error, filterProducts, getCategoryOptions, createProduct, updateProduct, deleteProduct } = useProducts();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [showProductModal, setShowProductModal] = useState(false);
@@ -20,9 +20,23 @@ const ProductManagement = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<Product | null>(null);
 
-  useEffect(() => {
+  /*
+   * The product store is shared with the storefront, which can leave its own
+   * `error` behind. Only trust `error` once this page has fetched: every
+   * fetchProducts call (refresh or the refetch after a save) clears it first,
+   * so from then on any error belongs to this page.
+   */
+  const [hasFetched, setHasFetched] = useState(false);
+  const loadError = hasFetched ? error : null;
+
+  const handleRefresh = useCallback(() => {
+    setHasFetched(true);
     fetchProducts({ limit: 1000 });
   }, [fetchProducts]);
+
+  useEffect(() => {
+    handleRefresh();
+  }, [handleRefresh]);
 
   const categories = useMemo(() => getCategoryOptions(), [getCategoryOptions]);
 
@@ -107,7 +121,7 @@ const ProductManagement = () => {
               <p className="subtitle">{filteredProducts.length} products found</p>
             </div>
             <div className="product-management-header__actions">
-              <RefreshButton onClick={fetchProducts} isLoading={isLoading} />
+              <RefreshButton onClick={handleRefresh} isLoading={isLoading} />
               <button
                 className="btn-primary"
                 onClick={handleOpenAddModal}
@@ -145,26 +159,33 @@ const ProductManagement = () => {
             </select>
           </div>
 
+          {loadError && (
+            <div className="error-message">
+              <span>⚠️ {loadError}</span>
+              <button onClick={handleRefresh} className="btn-link">Retry</button>
+            </div>
+          )}
+
           {/* Products Table */}
           {isLoading ? (
             <div className="loading-state">
               <div className="spinner" />
               <p>Loading products...</p>
             </div>
-          ) : filteredProducts.length === 0 ? (
-            <div className="empty-state">
-              <div className="empty-state__icon">📦</div>
-              <h3>No products found</h3>
-              <p>Try adjusting your search or filter criteria</p>
-            </div>
-          ) : (
+          ) : filteredProducts.length > 0 ? (
             <ProductTable
               products={filteredProducts}
               getStockStatus={getStockStatus}
               onEdit={handleEdit}
               onDelete={handleDeleteClick}
             />
-          )}
+          ) : !loadError ? (
+            <div className="empty-state">
+              <div className="empty-state__icon">📦</div>
+              <h3>No products found</h3>
+              <p>Try adjusting your search or filter criteria</p>
+            </div>
+          ) : null /* Fetch failed with no rows: the error banner above is the whole story. */}
         </div>
 
         {/* Add/Edit Product Modal */}

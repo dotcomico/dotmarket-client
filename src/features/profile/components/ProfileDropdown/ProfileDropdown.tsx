@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { UserMenuPopup } from '../../../../components/ui/UserMenuPopup/UserMenuPopup';
 import './ProfileDropdown.css';
 import type { User } from '../../../../types';
+import { getUserInitials } from '../../../admin/utils/userDisplay';
 
 interface ProfileDropdownProps {
   user: User;
@@ -64,7 +65,7 @@ export const ProfileDropdown = ({ user, onLogout }: ProfileDropdownProps) => {
         aria-label={`Account menu for ${user.username}`}
       >
         <div className="profile-dropdown__avatar">
-          {user.username.substring(0, 2).toUpperCase()}
+          {getUserInitials(user.username)}
         </div>
         <svg
           className={`profile-dropdown__icon ${isOpen ? 'profile-dropdown__icon--open' : ''}`}

@@ -6,7 +6,7 @@ import { chatApi } from '../api/chatApi';
 const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'bot',
-  text: 'Hi! Ask me anything about your order or our products.',
+  text: 'Hi! Ask me about our products, prices or categories.',
   timestamp: Date.now(),
 };
 
