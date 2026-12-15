@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useUIStore } from '../../../store/uiStore';
 import { PATHS } from '../../../routes/paths';
 import './UserMenuPopup.css';
+import { getUserInitials } from '../../../features/admin/utils/userDisplay';
 
 interface User {
   id: number;
@@ -47,7 +48,7 @@ export const UserMenuPopup = ({ user, onClose, onLogout }: UserMenuPopupProps) =
         onClick={() => handleMenuItemClick(() => navigate(PATHS.PROFILE))}
       >
         <div className="user-menu-popup__avatar">
-          {user.username.substring(0, 2).toUpperCase()}
+          {getUserInitials(user.username)}
         </div>
         <div className="user-menu-popup__user-info">
           <div className="user-menu-popup__username">{user.username}</div>
