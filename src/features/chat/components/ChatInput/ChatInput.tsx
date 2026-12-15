@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, KeyboardEvent } from 'react';
 import './ChatInput.css';
 
 interface ChatInputProps {
@@ -10,21 +10,34 @@ export const ChatInput = ({ onSend }: ChatInputProps) => {
   const [value, setValue] = useState('');
   const canSend = value.trim().length > 0;
 
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
+  const send = () => {
     if (!canSend) return;
     onSend(value);
     setValue('');
   };
 
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    send();
+  };
+
+  // Enter sends, Shift+Enter adds a new line. Skipped while an IME is
+  // composing, so Enter can still confirm a composed word.
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    send();
+  };
+
   return (
     <form className="chat-input" onSubmit={handleSubmit}>
-      <input
-        type="text"
+      <textarea
+        rows={1}
         className="chat-input__field"
         placeholder="Type a message..."
         value={value}
         onChange={(event) => setValue(event.target.value)}
+        onKeyDown={handleKeyDown}
         aria-label="Chat message"
         autoFocus
       />
