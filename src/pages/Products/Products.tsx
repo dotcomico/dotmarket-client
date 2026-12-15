@@ -3,11 +3,10 @@ import { useSearchParams, useParams, Link } from "react-router-dom";
 import { PATHS } from "../../routes/paths";
 import { ProductGrid, useProductStore } from "../../features/products";
 import { categoryApi } from "../../features/categories/api/categoryApi";
-import { CategoryCard } from "../../features/categories";
+import { CategoryCard, CategoryIcon } from "../../features/categories";
 import type { CategoryProductsResponse, CategoryDetail } from "../../features/categories/api/categoryApi";
 import "./Products.css";
 import { getErrorMessage, logError } from "../../utils/errorHandler";
-import { assetUrl } from "../../utils/assetUrl";
 
 const Products = () => {
   const { products, isLoading, fetchProducts, error } = useProductStore();
@@ -163,10 +162,13 @@ const Products = () => {
 
       {/* Header with Category Icon */}
       <div className="category-header">
-        {categoryInfo?.image ? (
-          <img className="category-icon category-icon--image" src={assetUrl(categoryInfo.image)} alt="" />
-        ) : (
-          categoryInfo?.icon && <span className="category-icon">{categoryInfo.icon}</span>
+        {categoryInfo && (
+          <CategoryIcon
+            image={categoryInfo.image}
+            icon={categoryInfo.icon}
+            imageClassName="category-icon category-icon--image"
+            emojiClassName="category-icon"
+          />
         )}
         <h1>{getPageTitle()}</h1>
       </div>

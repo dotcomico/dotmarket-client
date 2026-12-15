@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useCategoryStore } from '../../categoryStore';
 import { buildPath } from '../../../../routes/paths';
-import { assetUrl } from '../../../../utils/assetUrl';
+import { CategoryIcon } from '../CategoryIcon/CategoryIcon';
 import './CategoryNav.css';
 
 export const CategoryNav = () => {
@@ -15,11 +15,12 @@ export const CategoryNav = () => {
           // to={`/categories/${category.slug}/products`}
           to={buildPath.categoryDetail(category.slug)}
         >
-          {category.image ? (
-            <img className="category-nav__image" src={assetUrl(category.image)} alt="" />
-          ) : (
-            category.icon && <span className="category-nav__icon">{category.icon}</span>
-          )}
+          <CategoryIcon
+            image={category.image}
+            icon={category.icon}
+            imageClassName="category-nav__image"
+            emojiClassName="category-nav__icon"
+          />
           {category.name}
         </Link>
       ))}

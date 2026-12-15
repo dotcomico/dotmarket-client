@@ -1,6 +1,7 @@
 export { CategoryCarousel } from './components/CategoryCarousel/CategoryCarousel';
 export { CategoryNav } from './components/CategoryNav/CategoryNav';
 export { CategoryList } from './components/CategoryList/CategoryList';
+export { CategoryIcon } from './components/CategoryIcon/CategoryIcon';
 export { CategoryCard } from './components/CategoryCard/CategoryCard';
 export { CategoryForm } from './components/CategoryForm/CategoryForm';
 export { CategoryTable } from './components/CategoryTable/CategoryTable';
