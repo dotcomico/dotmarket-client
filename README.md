@@ -1,5 +1,11 @@
 # 🛒 Dotmarket Frontend
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-dotmarket--web-2ea44f?logo=render&logoColor=white)](https://dotmarket-web-qac8.onrender.com)
+
+**Live demo:** https://dotmarket-web-qac8.onrender.com
+
+Free hosting – first load may take ~1 minute while the server wakes up.
+
 The customer storefront and admin back office for **[Dotmarket](https://github.com/dotcomico/dotmarket)**, a full-stack supermarket e-commerce app.
 
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
