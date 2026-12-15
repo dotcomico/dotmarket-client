@@ -37,15 +37,16 @@ const OrderManagement = () => {
   const stats = useMemo(() => getOrderStats(), [getOrderStats]);
 
   /*
-   * Which of loading / empty / table to show. Same shape as UserManagement:
-   * `orderStore` empties `orders` when a fetch fails, so without the `!error`
-   * guard a failed load would tell the admin to adjust their filters.
-   * The error banner stays a sibling above this block, so it still shows
-   * when a status update fails while rows are on screen.
+   * Which of loading / empty / table to show.
+   * A failed fetch leaves `ordersLoaded` false, so `showEmpty` needs no
+   * `!error` guard: that would also hide the empty state after a failed
+   * status update (which sets the same error but keeps the orders loaded).
+   * `showLoading` keeps the guard so a failed fetch doesn't spin forever.
+   * The error banner stays a sibling above this block either way.
    */
   const hasRows = filteredOrders.length > 0;
   const showLoading = !hasRows && (!ordersLoaded || isLoading) && !error;
-  const showEmpty = !hasRows && ordersLoaded && !isLoading && !error;
+  const showEmpty = !hasRows && ordersLoaded && !isLoading;
 
   // Handlers
   const handleStatusChange = useCallback(async (orderId: number, newStatus: OrderStatus) => {
