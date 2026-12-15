@@ -20,7 +20,17 @@ const ProductManagement = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<Product | null>(null);
 
+  /*
+   * The product store is shared with the storefront, which can leave its own
+   * `error` behind. Only trust `error` once this page has fetched: every
+   * fetchProducts call (refresh or the refetch after a save) clears it first,
+   * so from then on any error belongs to this page.
+   */
+  const [hasFetched, setHasFetched] = useState(false);
+  const loadError = hasFetched ? error : null;
+
   const handleRefresh = useCallback(() => {
+    setHasFetched(true);
     fetchProducts({ limit: 1000 });
   }, [fetchProducts]);
 
@@ -149,9 +159,9 @@ const ProductManagement = () => {
             </select>
           </div>
 
-          {error && (
+          {loadError && (
             <div className="error-message">
-              <span>⚠️ {error}</span>
+              <span>⚠️ {loadError}</span>
               <button onClick={handleRefresh} className="btn-link">Retry</button>
             </div>
           )}
@@ -169,7 +179,7 @@ const ProductManagement = () => {
               onEdit={handleEdit}
               onDelete={handleDeleteClick}
             />
-          ) : !error ? (
+          ) : !loadError ? (
             <div className="empty-state">
               <div className="empty-state__icon">📦</div>
               <h3>No products found</h3>
