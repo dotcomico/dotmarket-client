@@ -35,3 +35,9 @@
 .category-nav__icon {
   font-size: 1.2rem;
 }
+
+.category-nav__image {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}

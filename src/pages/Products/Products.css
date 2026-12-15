@@ -100,3 +100,9 @@
     gap: var(--spacing-sm);
   }
 }
+
+.category-icon--image {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+}
