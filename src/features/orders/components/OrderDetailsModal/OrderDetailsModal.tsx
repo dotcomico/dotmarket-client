@@ -4,6 +4,7 @@ import { formatDate } from '../../../../utils/formatters';
 import type { Order } from '../../types/order.types';
 import { useDialogFocus } from '../../../../hooks/useDialogFocus';
 import './OrderDetailsModal.css';
+import { assetUrl } from '../../../../utils/assetUrl';
 
 type ModalVariant = 'customer' | 'admin';
 
@@ -103,7 +104,7 @@ const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
                   <div key={product.id} className="order-modal__item">
                     <div className="order-modal__item-image">
                       {product.image ? (
-                        <img src={product.image} alt={product.name} />
+                        <img src={assetUrl(product.image)} alt={product.name} />
                       ) : (
                         <span className="order-modal__item-placeholder">📦</span>
                       )}

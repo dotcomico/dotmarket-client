@@ -1,4 +1,5 @@
 import type { Category } from '../../types/category.types';
+import { assetUrl } from '../../../../utils/assetUrl';
 
 interface CategoryTableProps {
     categories: Category[];
@@ -35,7 +36,7 @@ export const CategoryTable = ({ categories, getParentName, hasChildren, onEdit, 
                             <div className="category-cell">
                                 {category.image ? (
                                     <img
-                                        src={category.image}
+                                        src={assetUrl(category.image)}
                                         alt={category.name}
                                         className="category-thumbnail"
                                     />

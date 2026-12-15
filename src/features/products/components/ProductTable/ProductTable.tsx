@@ -1,4 +1,5 @@
 import type { Product } from '../../types/product.types';
+import { assetUrl } from '../../../../utils/assetUrl';
 
 interface StockStatus {
   label: string;
@@ -43,7 +44,7 @@ export const ProductTable = ({ products, getStockStatus, onEdit, onDelete }: Pro
                 <div className="product-cell">
                   {product.image ? (
                     <img
-                      src={product.image}
+                      src={assetUrl(product.image)}
                       alt={product.name}
                       className="product-thumbnail"
                     />

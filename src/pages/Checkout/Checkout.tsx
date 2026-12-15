@@ -5,6 +5,7 @@ import { PATHS } from '../../routes/paths';
 import { UI_STRINGS } from '../../constants/uiStrings';
 import './Checkout.css';
 import { useCheckout } from '../../features/orders/hooks/useCheckout';
+import { assetUrl } from '../../utils/assetUrl';
 
 const SHIPPING_FEE = 5.99;
 const FREE_SHIPPING_THRESHOLD = 50;
@@ -282,7 +283,7 @@ const Checkout = () => {
                 <div key={item.product.id} className="checkout-item">
                   <div className="checkout-item__image">
                     {item.product.image ? (
-                      <img src={item.product.image} alt={item.product.name} />
+                      <img src={assetUrl(item.product.image)} alt={item.product.name} />
                     ) : (
                       <span className="checkout-item__placeholder">📦</span>
                     )}

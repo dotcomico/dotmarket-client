@@ -3,6 +3,7 @@ import type { Order } from '../../types/order.types';
 import { getOrderItemCount, getStatusClass, getStatusLabel } from '../../utils/orderUtils';
 import { formatDate } from '../../../../utils/formatters'
 import './OrderCard.css'
+import { assetUrl } from '../../../../utils/assetUrl';
 
 
 interface OrderCardProps {
@@ -68,7 +69,7 @@ const OrderCard: React.FC<OrderCardProps> = ({ order, onClick }) => {
                     {order.Products.slice(0, 4).map((product, index) => (
                         <div key={product.id} className="order-card__product-thumb">
                             {product.image ? (
-                                <img src={product.image} alt={product.name} />
+                                <img src={assetUrl(product.image)} alt={product.name} />
                             ) : (
                                 <span className="order-card__product-placeholder">📦</span>
                             )}

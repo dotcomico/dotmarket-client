@@ -1,4 +1,7 @@
-export const API_BASE_URL = '/api';
+// Backend origin, e.g. https://dotmarket-api.onrender.com. Empty by default so
+// requests stay relative and the vite dev proxy / nginx keep routing them.
+export const BACKEND_URL: string = (import.meta.env.VITE_BACKEND_URL ?? '').replace(/\/+$/, '');
+export const API_BASE_URL = `${BACKEND_URL}/api`;
 export const API_TIMEOUT: number = 10000;
 export const API_ENDPOINTS = {
   // Auth
