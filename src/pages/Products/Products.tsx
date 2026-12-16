@@ -194,15 +194,17 @@ const Products = () => {
         </section>
       )}
 
-      {/* Product Grid */}
-      <ProductGrid
-        products={products}
-        isLoading={isLoading}
-        emptyMessage={getEmptyMessage()}
-        limit={20}
-        showMoreEnabled={true}
-        showMoreLabel="Load More Products"
-      />
+      {/* Product Grid: hidden after a failed load so it can't claim the store is empty */}
+      {!error && (
+        <ProductGrid
+          products={products}
+          isLoading={isLoading}
+          emptyMessage={getEmptyMessage()}
+          limit={20}
+          showMoreEnabled={true}
+          showMoreLabel="Load More Products"
+        />
+      )}
     </div>
   );
 };
