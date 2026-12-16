@@ -3,6 +3,11 @@
 export const BACKEND_URL: string = (import.meta.env.VITE_BACKEND_URL ?? '').replace(/\/+$/, '');
 export const API_BASE_URL = `${BACKEND_URL}/api`;
 export const API_TIMEOUT: number = 10000;
+// GETs get a longer per-attempt timeout plus retries, so a cold Render
+// wake-up (~50s) loads the page instead of failing: 3 x 30s + 1s + 2s ≈ 93s max.
+export const API_GET_TIMEOUT: number = 30000;
+export const API_GET_MAX_RETRIES: number = 2;
+export const API_RETRY_BASE_DELAY_MS: number = 1000;
 export const API_ENDPOINTS = {
   // Auth
   LOGIN: '/auth/login',
