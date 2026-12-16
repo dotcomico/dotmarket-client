@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { productApi, type Product } from '../../products';
 import { getErrorMessage, logError } from '../../../utils/errorHandler';
 
@@ -16,6 +16,9 @@ export const useNewArrivals = () => {
   const [arrivals, setArrivals] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Bumping this re-runs the fetch effect, so a retry keeps the same
+  // cancellation guard as the first load.
+  const [requestId, setRequestId] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -39,7 +42,13 @@ export const useNewArrivals = () => {
     return () => {
       cancelled = true;
     };
+  }, [requestId]);
+
+  const refetch = useCallback(() => {
+    setIsLoading(true);
+    setError(null);
+    setRequestId((id) => id + 1);
   }, []);
 
-  return { arrivals, isLoading, error };
+  return { arrivals, isLoading, error, refetch };
 };
