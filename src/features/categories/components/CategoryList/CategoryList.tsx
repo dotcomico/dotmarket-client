@@ -17,7 +17,9 @@ export const CategoryList = ({
   const { categories, isLoading, error, fetchCategories } = useCategoryStore();
 
   useEffect(() => {
-    if (categories.length === 0) {
+    // Skip when a fetch is already in flight (e.g. Home's Try again re-mounts
+    // this list mid-request), so it doesn't fire a duplicate request.
+    if (categories.length === 0 && !useCategoryStore.getState().isLoading) {
       fetchCategories();
     }
   }, [categories.length, fetchCategories]);
