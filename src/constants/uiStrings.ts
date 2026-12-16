@@ -89,6 +89,10 @@ export const UI_STRINGS = {
     FORGOT_PASSWORD: "Forgot password?",
   },
 
+  CHAT: {
+    COLD_START_HINT: "Waking up the AI server. The first answer can take up to a minute.",
+  },
+
   FOOTER: {
     COPYRIGHT: (year: number) => `© ${year} Supermarket. All rights reserved.`,
     HELP_CENTER: "Help Center",

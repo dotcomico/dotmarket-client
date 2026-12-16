@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import type { ChatMessage } from '../../types/chat.types';
 import { useElapsedTimer } from '../../hooks/useElapsedTimer';
 import { formatElapsedTime } from '../../utils/formatElapsedTime';
+import { UI_STRINGS } from '../../../../constants/uiStrings';
 import './ChatMessageList.css';
 
 interface ChatMessageListProps {
@@ -12,16 +13,23 @@ interface ChatMessageListProps {
 // Below this, nothing shows but the bouncing dots — a caption would just
 // flash for instant replies.
 const CAPTION_REVEAL_THRESHOLD_MS = 5000;
+// Past this, the wait is most likely the AI server waking from a cold start
+// (free hosting sleeps when idle), so tell the user why instead of leaving
+// them staring at a counter.
+const COLD_START_HINT_THRESHOLD_MS = 15000;
 
 const formatTime = (timestamp: number) =>
   new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-type CaptionPhase = { visible: false } | { visible: true; text: string };
+type CaptionPhase = { visible: false } | { visible: true; text: string; hint?: string };
 
 const getCaptionPhase = (elapsedMs: number): CaptionPhase => {
   if (elapsedMs < CAPTION_REVEAL_THRESHOLD_MS) return { visible: false };
 
-  return { visible: true, text: formatElapsedTime(elapsedMs) };
+  const text = formatElapsedTime(elapsedMs);
+  if (elapsedMs < COLD_START_HINT_THRESHOLD_MS) return { visible: true, text };
+
+  return { visible: true, text, hint: UI_STRINGS.CHAT.COLD_START_HINT };
 };
 
 interface TypingIndicatorProps {
@@ -38,11 +46,16 @@ const TypingIndicator = ({ onCaptionReveal }: TypingIndicatorProps) => {
   const elapsedMs = useElapsedTimer();
   const phase = getCaptionPhase(elapsedMs);
 
+  // The hint makes the caption taller (it can wrap), so scroll again when it appears.
+  const hasHint = phase.visible && Boolean(phase.hint);
+
   useEffect(() => {
     if (phase.visible) onCaptionReveal();
-  }, [phase.visible, onCaptionReveal]);
+  }, [phase.visible, hasHint, onCaptionReveal]);
 
-  const ariaLabel = phase.visible ? `AI is typing, ${phase.text} elapsed` : 'AI is typing';
+  const ariaLabel = phase.visible
+    ? `AI is typing, ${phase.text} elapsed${phase.hint ? `. ${phase.hint}` : ''}`
+    : 'AI is typing';
 
   // role="img", not role="status": the parent is already a role="log" live
   // region that announces this bubble when it mounts. A nested status region
@@ -67,6 +80,12 @@ const TypingIndicator = ({ onCaptionReveal }: TypingIndicatorProps) => {
         aria-hidden="true"
       >
         {phase.visible && <span className="chat-message-list__time-text">{phase.text}</span>}
+        {phase.visible && phase.hint && (
+          <span className="chat-message-list__time-text">
+            {' · '}
+            {phase.hint}
+          </span>
+        )}
       </span>
     </div>
   );
