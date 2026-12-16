@@ -4,6 +4,11 @@
  * Provides type-safe error handling for API calls
  */
 
+import axios from 'axios';
+
+/** Shown when a request got no response (timeout / network error), e.g. while the API is cold-starting */
+export const SERVER_UNREACHABLE_MESSAGE = 'The server is waking up. Please try again in a moment.';
+
 // Axios error shape
 interface AxiosError {
   response?: {
@@ -38,6 +43,12 @@ export const getErrorMessage = (
   error: unknown,
   fallbackMessage = 'An unexpected error occurred'
 ): string => {
+  // Handle requests that never got a response (timeout, network error, cold server).
+  // Checked with axios's own guard: axios omits `response` entirely in this case.
+  if (axios.isAxiosError(error) && !error.response && !axios.isCancel(error)) {
+    return SERVER_UNREACHABLE_MESSAGE;
+  }
+
   // Handle Axios errors (from API calls)
   if (isAxiosError(error)) {
     // Try to get message from response data

@@ -34,7 +34,7 @@ export const CategoryList = ({
   if (error) {
     return (
       <div className="category-list__error">
-        <p>❌ {error}</p>
+        <p>{error}</p>
         <button onClick={fetchCategories}>Try again</button>
       </div>
     );
