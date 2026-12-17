@@ -1,7 +1,10 @@
 import { useState, useMemo } from 'react';
 import type { Product } from '../../types/product.types';
 import { ProductCard } from '../ProductCard/ProductCard';
+import { ProductCardSkeleton } from '../ProductCard/ProductCardSkeleton';
 import './ProductGrid.css';
+
+const MAX_SKELETONS = 8;
 
 interface ProductGridProps {
   products: Product[];
@@ -38,9 +41,13 @@ export const ProductGrid = ({
 
   if (isLoading) {
     return (
-      <div className="product-grid__loading">
-        <div className="spinner" />
-        <p>Loading products...</p>
+      <div className="product-grid-container">
+        <p className="visually-hidden" role="status">Loading products...</p>
+        <div className="product-grid" aria-busy="true">
+          {Array.from({ length: Math.min(limit ?? MAX_SKELETONS, MAX_SKELETONS) }, (_, index) => (
+            <ProductCardSkeleton key={index} />
+          ))}
+        </div>
       </div>
     );
   }

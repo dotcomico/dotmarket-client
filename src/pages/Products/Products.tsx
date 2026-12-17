@@ -42,15 +42,19 @@ const Products = () => {
 
   // Fetch products based on whether we're in a category view or general products view
   useEffect(() => {
+    let cancelled = false;
+
     const loadProducts = async () => {
       if (slug) {
         try {
           setCategoryError(null);
+          useProductStore.setState({ isLoading: true, error: null });
           const response = await categoryApi.getProducts(slug, {
             search: searchTerm || undefined,
             page: 1,
             limit: 100
           });
+          if (cancelled) return;
 
           useProductStore.setState({
             products: response.data.products,
@@ -61,6 +65,8 @@ const Products = () => {
 
           setCategoryInfo(response.data.category);
         } catch (error) {
+          if (cancelled) return;
+
           const errorMessage = getErrorMessage(error, 'Category not found');
           logError(error, 'Products.loadProducts');
 
@@ -82,6 +88,10 @@ const Products = () => {
     };
 
     loadProducts();
+
+    return () => {
+      cancelled = true;
+    };
   }, [slug, searchTerm, categoryId, fetchProducts]);
 
   // Build page title

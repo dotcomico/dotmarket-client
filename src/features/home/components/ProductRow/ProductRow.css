@@ -55,18 +55,39 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.product-row__loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Square card plus the list's vertical padding, so the page doesn't jump when products load */
-  min-height: 268px;
+/* Reserve the scrollbar's height: the skeletons may fit the row when the real products don't */
+.product-row__list[aria-busy="true"] {
+  overflow-x: scroll;
 }
 
-/* Several global .spinner rules compete, and one of them uses an undefined variable */
-.product-row__loading .spinner {
-  border-color: var(--surface-color);
-  border-top-color: var(--primary-text);
+/* The skeleton takes no variant, so match the square compact card here */
+.product-row__item .product-card--skeleton {
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.product-row__item .product-card--skeleton .product-card__image {
+  flex: 1;
+  height: auto;
+}
+
+.product-row__item .product-card--skeleton .product-card__content {
+  flex: none;
+  padding: var(--spacing-sm);
+}
+
+.product-row__item .product-card--skeleton .product-card__footer {
+  padding-top: var(--spacing-xs);
+}
+
+.product-row__item .product-card--skeleton .product-card__title,
+.product-row__item .product-card--skeleton .product-card__price {
+  font-size: var(--font-size-md);
+}
+
+.product-row__item .product-card--skeleton .product-card__description,
+.product-row__item .product-card--skeleton .product-card__category {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -75,28 +96,14 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .product-row__loading .spinner {
-    animation: none;
-  }
-}
-
 @media (max-width: 768px) {
   .product-row__item {
     flex-basis: 200px;
-  }
-
-  .product-row__loading {
-    min-height: 228px;
   }
 }
 
 @media (max-width: 480px) {
   .product-row__item {
     flex-basis: 168px;
-  }
-
-  .product-row__loading {
-    min-height: 196px;
   }
 }

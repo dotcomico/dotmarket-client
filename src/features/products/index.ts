@@ -1,4 +1,5 @@
 export { ProductCard } from './components/ProductCard/ProductCard';
+export { ProductCardSkeleton } from './components/ProductCard/ProductCardSkeleton';
 export { ProductGrid} from './components/ProductGrid/ProductGrid';
 export { ProductForm } from './components/ProductForm/ProductForm';
 export { ProductTable } from './components/ProductTable/ProductTable';

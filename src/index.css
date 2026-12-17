@@ -1,5 +1,6 @@
 @import "./styles/variables.css";
 @import "./styles/adminShared.css";
+@import "./styles/skeleton.css";
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 html , body {
@@ -15,6 +16,20 @@ html , body {
 input {
   caret-color: #007bff;
 }
+
+/* Off screen but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Logo as Home Navigation */
 .logo {
   font-family: var(--font-main);
