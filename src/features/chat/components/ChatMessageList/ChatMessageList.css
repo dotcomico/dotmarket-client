@@ -2,10 +2,16 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  /* hide scrollbar, keep scrolling */
+  scrollbar-width: none;
   padding: var(--spacing-md);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+}
+
+.chat-message-list::-webkit-scrollbar {
+  display: none;
 }
 
 .chat-message-list__message {
