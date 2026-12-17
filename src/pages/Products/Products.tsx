@@ -46,6 +46,7 @@ const Products = () => {
       if (slug) {
         try {
           setCategoryError(null);
+          useProductStore.setState({ isLoading: true, error: null });
           const response = await categoryApi.getProducts(slug, {
             search: searchTerm || undefined,
             page: 1,
