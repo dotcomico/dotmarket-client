@@ -180,6 +180,19 @@
   font-size: var(--font-size-md);
 }
 
+/* Skeleton */
+.product-card--skeleton .product-card__title {
+  width: 70%;
+}
+
+.product-card--skeleton .product-card__category {
+  width: 40%;
+}
+
+.product-card--skeleton .product-card__price {
+  width: 4em;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .product-card__image {
