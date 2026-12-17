@@ -14,6 +14,10 @@
   --surface-color-focus: var(--secondary);
   --surface-disabled: #f6f6f6;
 
+  /* Loading placeholders: --skeleton-base has to stand out on --surface-color */
+  --skeleton-base: #d8d8db;
+  --skeleton-highlight: #e4e4e7;
+
 
   /* Status */
   --success: #2e7d32;
@@ -90,6 +94,9 @@
   --surface-color-hover: #333;
   --surface-color-focus: #282828;
   --surface-disabled: #141414;
+
+  --skeleton-base: #303030;
+  --skeleton-highlight: #3b3b3b;
 
   --border-color: rgba(255, 255, 255, 0.1);
 

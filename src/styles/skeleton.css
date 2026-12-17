@@ -1,0 +1,33 @@
+/* Shimmering placeholder block. Size and corners come from the element it sits on. */
+.skeleton {
+  /* At rest only the flat half of the gradient shows, so it is a plain block without the animation */
+  background-image: linear-gradient(90deg, var(--skeleton-base) 50%, var(--skeleton-highlight) 75%, var(--skeleton-base));
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 2s linear infinite;
+}
+
+/* The invisible character gives the bar the line height of the text it stands in for */
+.skeleton--text {
+  border-radius: var(--radius-sm);
+  transform: scaleY(0.65);
+}
+
+.skeleton--text::before {
+  content: "\00a0";
+}
+
+/* Reuses a real card's classes, so this keeps its hover effects from firing */
+.skeleton-card {
+  pointer-events: none;
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
