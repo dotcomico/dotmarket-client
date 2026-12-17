@@ -1,7 +1,9 @@
 import type { FocusEvent } from 'react';
 import { UI_STRINGS } from '../../../../constants/uiStrings';
-import { ProductCard, type Product } from '../../../products';
+import { ProductCard, ProductCardSkeleton, type Product } from '../../../products';
 import './ProductRow.css';
+
+const SKELETON_COUNT = 5;
 
 interface ProductRowProps {
   title: string;
@@ -31,16 +33,23 @@ export const ProductRow = ({
   if (!isLoading && products.length === 0) return null;
 
   return (
-    <section className="product-row" aria-labelledby={headingId} aria-busy={isLoading}>
+    <section className="product-row" aria-labelledby={headingId}>
       <h2 id={headingId} className="product-row__title">
         {title}
       </h2>
       <p className="product-row__subtext">{subtext}</p>
 
       {isLoading ? (
-        <div className="product-row__loading" role="status" aria-label={UI_STRINGS.COMMON.LOADING}>
-          <div className="spinner" />
-        </div>
+        <>
+          <p className="visually-hidden" role="status">{UI_STRINGS.COMMON.LOADING}</p>
+          <ul className="product-row__list" aria-busy="true">
+            {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+              <li key={index} className="product-row__item" aria-hidden="true">
+                <ProductCardSkeleton />
+              </li>
+            ))}
+          </ul>
+        </>
       ) : (
         <ul className="product-row__list" onFocus={revealFocusedCard}>
           {products.map((product) => (
