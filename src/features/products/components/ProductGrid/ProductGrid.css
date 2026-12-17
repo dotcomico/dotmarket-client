@@ -9,17 +9,7 @@
   margin-bottom: var(--spacing-xl);
 }
 
-/* Loading State */
-.product-grid__loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-xl) 0;
-  gap: var(--spacing-md);
-  min-height: 400px;
-}
-
+/* Not used by the grid itself: product details and the admin pages get their .spinner from here */
 .spinner {
   width: 50px;
   height: 50px;
