@@ -60,7 +60,8 @@ const Products = () => {
       if (slug) {
         try {
           setCategoryError(null);
-          useProductStore.setState({ isLoading: true, error: null });
+          // Count as the newest product request, so a late Home catalogue can't replace these
+          useProductStore.setState(state => ({ productsRequestId: state.productsRequestId + 1, isLoading: true, error: null }));
           const response = await categoryApi.getProducts(slug, {
             search: searchTerm || undefined,
             page: 1,

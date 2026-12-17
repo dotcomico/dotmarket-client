@@ -101,6 +101,8 @@ export interface ProductState {
     limit: number;
     totalPages: number;
   } | null;
+  /** Bumped by every product-list load; only the newest one may write `products`. */
+  productsRequestId: number;
   /**
    * Backend-computed catalogue aggregates. `null` until `fetchStats` has
    * succeeded — consumers must treat `null` as "unknown", not as zero.
