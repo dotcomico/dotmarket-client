@@ -36,7 +36,7 @@ The customer storefront and admin back office for **[Dotmarket](https://github.c
 - Manage user roles
 
 **AI chat assistant (optional)**
-- A chat widget answers product questions using real store data. It needs the [AI server](https://github.com/dotcomico/dotmarket-ai-server) to be running.
+- A chat widget answers product questions using real store data, and shows matching products as cards you can open or add to the cart. It needs the [AI server](https://github.com/dotcomico/dotmarket-ai-server) to be running.
 
 ## 🛠️ Tech Stack
 
