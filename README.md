@@ -17,7 +17,7 @@ The customer storefront and admin back office for **[Dotmarket](https://github.c
 > This is one of four repos that make up Dotmarket. For the overview, more screenshots and full setup, start with the **[main repo](https://github.com/dotcomico/dotmarket)**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dotcomico/dotmarket/main/media/screenshots/hero-storefront.png" width="800" alt="Dotmarket storefront home page with a search bar, category tiles and a product grid">
+  <img src="media/screenshots/hero-storefront.png" width="800" alt="Dotmarket storefront home page with a search bar, category tiles and a product grid">
 </p>
 
 ## ✨ Features
