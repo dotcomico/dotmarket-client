@@ -23,13 +23,21 @@ const Products = () => {
 
   // Fetch category details (including children)
   useEffect(() => {
+    // Ignore a late response for a previous slug, so a quick switch can't leave
+    // the old category's breadcrumb and subcategories on screen.
+    let cancelled = false;
+
     const loadCategoryDetails = async () => {
       if (slug) {
+        // Drop the previous category's details while the new ones load
+        setCategoryDetail(null);
         try {
           const response = await categoryApi.getBySlug(slug);
+          if (cancelled) return;
           setCategoryDetail(response.data);
           setCategoryError(null); // Clear any previous errors
         } catch (error) {
+          if (cancelled) return;
           logError(error, 'Products.loadCategoryDetails');
           setCategoryDetail(null);
           setCategoryError(getErrorMessage(error, 'Failed to load category details'));
@@ -38,6 +46,10 @@ const Products = () => {
     };
 
     loadCategoryDetails();
+
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
   // Fetch products based on whether we're in a category view or general products view
@@ -48,7 +60,8 @@ const Products = () => {
       if (slug) {
         try {
           setCategoryError(null);
-          useProductStore.setState({ isLoading: true, error: null });
+          // Count as the newest product request, so a late Home catalogue can't replace these
+          useProductStore.setState(state => ({ productsRequestId: state.productsRequestId + 1, isLoading: true, error: null }));
           const response = await categoryApi.getProducts(slug, {
             search: searchTerm || undefined,
             page: 1,

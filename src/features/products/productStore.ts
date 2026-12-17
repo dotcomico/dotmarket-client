@@ -8,20 +8,25 @@ export const useProductStore = create<ProductState>((set, get) => ({
   isLoading: false,
   error: null,
   pagination: null,
+  productsRequestId: 0,
   stats: null,
   isStatsLoading: false,
   statsError: null,
 
   fetchProducts: async (filters?: ProductFilters) => {
-    set({ isLoading: true, error: null });
+    const requestId = get().productsRequestId + 1;
+    set({ productsRequestId: requestId, isLoading: true, error: null });
     try {
       const response = await productApi.getAll(filters);
+      // A newer product request started meanwhile: drop this late answer
+      if (get().productsRequestId !== requestId) return;
       set({ 
         products: response.data.products, 
         pagination: response.data.pagination,
         isLoading: false 
       });
     } catch (error) {
+      if (get().productsRequestId !== requestId) return;
       const errorMessage = getErrorMessage(error, 'Failed to load products');
       logError(error, 'productStore.fetchProducts');
       
