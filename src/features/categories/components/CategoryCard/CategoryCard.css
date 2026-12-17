@@ -49,6 +49,16 @@
 .category-card__image-container:hover {
   transform: translateY(-4px);
 }
+
+/* Skeleton: same height as the image it stands in for */
+.category-card--skeleton .category-card__image-container {
+  height: 100px;
+}
+
+.category-card--skeleton h3 {
+  width: 5em;
+}
+
 /* Horizontal variant (for carousel) */
 .category-card--horizontal {
   flex-direction: row;

@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { useCategoryStore } from '../../categoryStore';
 import { CategoryCard } from '../CategoryCard/CategoryCard';
+import { CategoryCardSkeleton } from '../CategoryCard/CategoryCardSkeleton';
 import './CategoryList.css';
+
+const MAX_SKELETONS = 8;
 
 interface CategoryListProps {
   variant?: 'grid' | 'list';
@@ -26,10 +29,16 @@ export const CategoryList = ({
 
   if (isLoading) {
     return (
-      <div className="category-list__loading">
-        <div className="spinner" />
-        <p>Loading categories...</p>
-      </div>
+      <section className="category-list">
+        <p className="visually-hidden" role="status">Loading categories...</p>
+        <div className={`category-list__container category-list__container--${variant}`} aria-busy="true">
+          {Array.from({ length: Math.min(limit ?? MAX_SKELETONS, MAX_SKELETONS) }, (_, index) => (
+            <div key={index} className="category-list__item">
+              <CategoryCardSkeleton />
+            </div>
+          ))}
+        </div>
+      </section>
     );
   }
 
