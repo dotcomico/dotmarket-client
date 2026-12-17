@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { ChatProductList } from '../ChatProductList/ChatProductList';
 import type { ChatMessage } from '../../types/chat.types';
 import { useElapsedTimer } from '../../hooks/useElapsedTimer';
 import { formatElapsedTime } from '../../utils/formatElapsedTime';
-import { ProductCard } from '../../../products';
 import { UI_STRINGS } from '../../../../constants/uiStrings';
 import './ChatMessageList.css';
 
@@ -113,13 +113,7 @@ export const ChatMessageList = ({ messages, isBotTyping }: ChatMessageListProps)
         >
           <div className="chat-message-list__bubble">{message.text}</div>
           {message.products && message.products.length > 0 && (
-            <ul className="chat-message-list__products">
-              {message.products.map((product) => (
-                <li key={product.id} className="chat-message-list__product">
-                  <ProductCard product={product} variant="compact" />
-                </li>
-              ))}
-            </ul>
+            <ChatProductList products={message.products} />
           )}
           <span className="chat-message-list__time">{formatTime(message.timestamp)}</span>
         </div>
