@@ -37,7 +37,7 @@ export const useChat = () => {
 
     try {
       const { data } = await chatApi.sendMessage(text, history, conversationId);
-      setMessages((prev) => [...prev, createMessage('bot', data.reply)]);
+      setMessages((prev) => [...prev, { ...createMessage('bot', data.reply), products: data.products }]);
     } catch (err) {
       const rateLimitText =
         axios.isAxiosError(err) && err.response?.status === 429 && typeof err.response.data?.error === 'string'

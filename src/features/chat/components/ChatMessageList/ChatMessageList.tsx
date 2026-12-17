@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { ChatProductList } from '../ChatProductList/ChatProductList';
 import type { ChatMessage } from '../../types/chat.types';
 import { useElapsedTimer } from '../../hooks/useElapsedTimer';
 import { formatElapsedTime } from '../../utils/formatElapsedTime';
@@ -111,6 +112,9 @@ export const ChatMessageList = ({ messages, isBotTyping }: ChatMessageListProps)
           className={`chat-message-list__message chat-message-list__message--${message.role}`}
         >
           <div className="chat-message-list__bubble">{message.text}</div>
+          {message.products && message.products.length > 0 && (
+            <ChatProductList products={message.products} />
+          )}
           <span className="chat-message-list__time">{formatTime(message.timestamp)}</span>
         </div>
       ))}

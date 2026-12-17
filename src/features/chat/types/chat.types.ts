@@ -1,3 +1,5 @@
+import type { Product } from '../../products';
+
 export type ChatRole = 'user' | 'bot';
 
 export interface ChatMessage {
@@ -5,4 +7,6 @@ export interface ChatMessage {
   role: ChatRole;
   text: string;
   timestamp: number;
+  /** Shown as cards under a bot reply. Missing or empty means no cards. */
+  products?: Product[];
 }

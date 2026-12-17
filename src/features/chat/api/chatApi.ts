@@ -1,4 +1,5 @@
 import axios from 'axios';
+import type { Product } from '../../products';
 
 // Deliberately not axiosInstance: that instance injects the storefront JWT
 // and hard-redirects to /login on 401, neither of which applies to this
@@ -23,6 +24,8 @@ interface ChatRequest {
 
 interface ChatResponse {
   reply: string;
+  // Older ai-server versions don't send this.
+  products?: Product[];
 }
 
 export const chatApi = {
