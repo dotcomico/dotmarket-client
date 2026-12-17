@@ -51,6 +51,24 @@
   color: var(--tertiary-text);
 }
 
+.chat-message-list__products {
+  display: flex;
+  gap: var(--spacing-sm);
+  max-width: 100%;
+  margin: 0;
+  /* overflow-x clips the other axis too, so this keeps room for the card's hover lift */
+  padding: var(--spacing-sm) 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Wide enough for the card's open quantity selector (110px) */
+.chat-message-list__product {
+  flex: 0 0 140px;
+  min-width: 0;
+}
+
 .chat-message-list__bubble--typing {
   display: flex;
   align-items: center;
