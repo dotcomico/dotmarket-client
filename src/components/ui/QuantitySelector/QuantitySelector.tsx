@@ -6,7 +6,7 @@ interface QuantitySelectorProps {
   stock: number;
   onUpdate: (newQuantity: number) => void;
   variant?: 'default' | 'floating';
-  /** 'small' shrinks the floating selector for tight cards (e.g. chat). */
+  /** Floating variant only: 'small' shrinks the selector for tight cards (e.g. chat). */
   size?: 'default' | 'small';
   min?: number;
 }
