@@ -6,6 +6,8 @@ interface QuantitySelectorProps {
   stock: number;
   onUpdate: (newQuantity: number) => void;
   variant?: 'default' | 'floating';
+  /** 'small' shrinks the floating selector for tight cards (e.g. chat). */
+  size?: 'default' | 'small';
   min?: number;
 }
 
@@ -14,6 +16,7 @@ export const QuantitySelector = ({
   stock, 
   onUpdate, 
   variant = 'default',
+  size = 'default',
   min = 0 
 }: QuantitySelectorProps) => {
   const isMax = quantity >= stock;
@@ -31,6 +34,7 @@ export const QuantitySelector = ({
       quantity-selector 
       ${isFloating ? 'quantity-selector--floating' : ''} 
       ${isFloating && isActive ? 'quantity-selector--active' : ''}
+      ${size === 'small' ? 'quantity-selector--small' : ''}
     `}>
       {(!isFloating || isActive) && (
         <button 
