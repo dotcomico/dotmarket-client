@@ -70,6 +70,35 @@
   opacity: 0.5;
 }
 
+/* Size: Small (floating selector on tight cards, e.g. chat) */
+.quantity-selector--floating.quantity-selector--small {
+  top: var(--spacing-xs);
+  right: var(--spacing-xs);
+  width: 28px;
+  height: 28px;
+}
+
+.quantity-selector--floating.quantity-selector--small.quantity-selector--active {
+  width: 84px;
+  padding: 0 var(--spacing-xxs);
+}
+
+.quantity-selector--floating.quantity-selector--small .quantity-btn {
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+}
+
+.quantity-selector--floating.quantity-selector--small:not(.quantity-selector--active) .quantity-btn {
+  width: 28px;
+  height: 28px;
+}
+
+.quantity-selector--floating.quantity-selector--small .quantity-display {
+  min-width: 20px;
+  font-size: var(--font-size-sm);
+}
+
 /* Display Text */
 .quantity-display {
   min-width: 30px;
