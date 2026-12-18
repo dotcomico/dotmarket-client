@@ -45,9 +45,11 @@ const ProductImagePlaceholder = ({ categoryId }: { categoryId: number }) => {
 interface ProductCardProps {
   product: Product;
   variant?: 'default' | 'compact';
+  /** Size of the floating quantity selector; 'small' for tight cards (e.g. chat). */
+  selectorSize?: 'default' | 'small';
 }
 
-export const ProductCard = ({ product, variant = 'default' }: ProductCardProps) => {
+export const ProductCard = ({ product, variant = 'default', selectorSize = 'default' }: ProductCardProps) => {
   const { getProductQuantity, addToCart, changeQuantity } = useCart();
   const quantity = getProductQuantity(product.id);
   const isOutOfStock = product.stock === 0;
@@ -67,6 +69,7 @@ export const ProductCard = ({ product, variant = 'default' }: ProductCardProps) 
           {!isOutOfStock && (
             <QuantitySelector
               variant="floating"
+              size={selectorSize}
               quantity={quantity}
               stock={product.stock}
               onUpdate={(newVal) => quantity === 0 ? addToCart(product, 1) : changeQuantity(product.id, newVal)}
